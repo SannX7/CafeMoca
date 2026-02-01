@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kenangan Pro - Cafe App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="location-picker">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="loc-text">
+                <span>Dikirim ke:</span>
+                <strong id="user-location">Rumah Kamu, Jakarta</strong>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section id="menu-page" class="tab-content">
+            <div class="promo-banner">
+                <div class="banner-card">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500" alt="Promo">
+                    <div class="banner-info">
+                        <h2>Diskon 50% Menantimu!</h2>
+                        <p>Klik tab Promo untuk klaim</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="category-nav">
+                <button class="cat-item active">Terlaris</button>
+                <button class="cat-item">Kopi Mantan</button>
+                <button class="cat-item">Roti</button>
+            </nav>
+
+            <div class="menu-section">
+                <h3>Menu Favorit</h3>
+                <div class="menu-grid" id="menu-list"></div>
+            </div>
+        </section>
+
+        <section id="promo-page" class="tab-content" style="display:none;">
+            <div class="p-15">
+                <h3>Voucher Tersedia</h3>
+                <div class="promo-card" onclick="applyPromo(0.5, 'DISKON50')">
+                    <div class="promo-icon"><i class="fas fa-percentage"></i></div>
+                    <div class="promo-text">
+                        <h4>Diskon Setengah Harga</h4>
+                        <p>Potongan 50% untuk semua menu</p>
+                    </div>
+                    <button class="use-promo-btn">PAKAI</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="history-page" class="tab-content" style="display:none;">
+            <div class="p-15" id="order-container">
+                <h3>Pesanan Aktif</h3>
+                <div id="active-orders-list">
+                    </div>
+            </div>
+        </section>
+
+        <section id="profile-page" class="tab-content" style="display:none;">
+            <div class="profile-header">
+                <div class="profile-avatar" id="avatar-initial">U</div>
+                <h4 id="display-name">User Name</h4>
+                <button class="edit-btn" onclick="editProfile()">Edit Nama</button>
+            </div>
+            <div class="profile-stats">
+                <div class="stat-box"><span>Saldo</span><strong>Rp 50rb</strong></div>
+                <div class="stat-box"><span>Poin</span><strong>1.250</strong></div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-bar">
+        <div class="nav-btn active"><i class="fas fa-coffee"></i><span>Menu</span></div>
+        <div class="nav-btn"><i class="fas fa-percentage"></i><span>Promo</span></div>
+        <div class="nav-btn"><i class="fas fa-receipt"></i><span>Pesanan</span></div>
+        <div class="nav-btn"><i class="fas fa-user-circle"></i><span>Profil</span></div>
+    </nav>
+
+    <div class="cart-float" id="cart-btn" style="display: none;" onclick="checkout()">
+        <div class="cart-info">
+            <span id="cart-count">0</span> Item | <span id="applied-promo-tag" style="display:none; color:#FFD700;">Promo Aktif!</span>
+        </div>
+        <div class="cart-total">
+            <span id="cart-total-price">Rp 0</span>
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
